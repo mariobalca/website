@@ -46,6 +46,7 @@ onMounted(() => {
     <!-- eslint-disable-next-line vue/no-v-html -->
     <div ref="content" class="prose" v-html="post.html" />
     <SeriesNav v-if="post.seriesNav" :nav="post.seriesNav" />
+    <SignupForm v-if="!preview" class="signup" />
   </article>
 </template>
 
@@ -79,6 +80,10 @@ onMounted(() => {
   font-size: 21px;
   line-height: 1.55;
   color: var(--text-soft);
+}
+
+.signup {
+  margin-top: 64px;
 }
 
 .cover {

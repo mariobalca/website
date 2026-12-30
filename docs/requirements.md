@@ -15,8 +15,8 @@ A fast personal site and blog whose posts come from Tamable. I write, review and
 | Hosting | A new Laravel Forge server, shared with the Sparkling Opinions site. This site is a Forge Nuxt site with zero-downtime deploys |
 | Domain | `https://mariobalca.com` is canonical. `www.mariobalca.com` answers with a 301 to it |
 | Post URLs | `/blog/{slug}`. Old Ghost URLs `/{slug}/` answer with a 301 |
-| Newsletter | Dropped for now. Ghost subscribers are exported before cutover so the list is kept |
-| Rendering | Every public page is prerendered at build. Only the preview route and the deploy webhook run on the server |
+| Newsletter | Tamable emails posts to readers who signed up here and confirmed. The Ghost list isn't imported |
+| Rendering | Every public page is prerendered at build. Only the preview route, the deploy webhook and the signup form's route run on the server |
 
 ## Architecture
 
@@ -43,7 +43,7 @@ A fast personal site and blog whose posts come from Tamable. I write, review and
 | Variable | Used by |
 |---|---|
 | `NUXT_TAMABLE_API_URL` | Build and preview route (defaults to `https://api.tamable.app/api/v1`) |
-| `NUXT_TAMABLE_READ_KEY` | Build and preview route. Created in Tamable's Settings › Sites |
+| `NUXT_TAMABLE_READ_KEY` | Build, preview route and signups. Created in Tamable's Settings › Sites |
 | `NUXT_TAMABLE_WEBHOOK_SECRET` | `/api/deploy`, to check the signature. Tamable's "Signing secret" |
 | `NUXT_FORGE_DEPLOY_HOOK_URL` | `/api/deploy` and the nightly rebuild |
 
@@ -65,6 +65,7 @@ Nuxt reads `NUXT_*` variables into its server-only runtime config when the build
 | `/sitemap.xml` | Same data | Pages, posts, tags and series, with `lastmod` from `updated_at` |
 | `/robots.txt` | Static | Disallows `/preview/` and `/api/` |
 | `/api/deploy` | Tamable webhook | `POST` only |
+| `/api/newsletter` | `GET /newsletter`, `POST /newsletter/signups` | The signup form's route (`@tamable/blog-kit`). The form is on the home page and under each post, and shows only while signups are on in Tamable |
 | Anything else | | Custom 404 page with a 404 status |
 
 ## Redirects
@@ -231,7 +232,7 @@ The chosen direction becomes the site's tokens and components: type, colour, spa
 
 ## Out of scope for now
 
-- Newsletter and members
+- Members
 - Search
 - Analytics
 - Image resizing: images are served as Tamable stores them, with their `width` and `height` and `loading="lazy"` below the fold

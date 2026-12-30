@@ -33,6 +33,8 @@ useSeoMeta({
       </NuxtLink>
     </section>
 
+    <SignupForm class="signup" />
+
     <section v-if="series.length" aria-labelledby="series" class="series">
       <h2 id="series" class="prompt">
         $ ls series
@@ -76,6 +78,10 @@ useSeoMeta({
 .latest .prompt {
   margin-bottom: 8px;
   font-weight: 500;
+}
+
+.signup {
+  margin-bottom: 96px;
 }
 
 .series {
