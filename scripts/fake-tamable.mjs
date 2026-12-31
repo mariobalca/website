@@ -25,6 +25,9 @@ createServer((request, response) => {
     return send(response, 401, { message: 'A valid site key is required.' })
   }
 
+  if (path === '/newsletter') return send(response, 200, { data: { open: true } })
+  if (path === '/newsletter/signups' && request.method === 'POST') return send(response, 202, { data: { status: 'accepted' } })
+
   const post = path.match(/^\/posts\/([^/]+)$/)
   const series = path.match(/^\/series\/([^/]+)$/)
   const preview = path.match(/^\/preview\/(.+)$/)

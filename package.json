@@ -17,6 +17,7 @@
   },
   "dependencies": {
     "@nuxt/fonts": "^1.1.0",
+    "@tamable/blog-kit": "^0.3.0",
     "nuxt": "^4.6.2"
   },
   "devDependencies": {
