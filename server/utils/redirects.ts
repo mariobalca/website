@@ -1,7 +1,7 @@
 import type { PostSummary } from '../../shared/types/content'
 
 /** Addresses the site serves itself; no redirect may take one over. */
-const LIVE = ['/', '/blog', '/series', '/tags', '/about', '/mentorship', '/preview', '/api', '/rss.xml', '/sitemap.xml', '/robots.txt']
+const LIVE = ['/', '/blog', '/series', '/tags', '/about', '/privacy', '/mentorship', '/preview', '/api', '/rss.xml', '/sitemap.xml', '/robots.txt']
 
 export interface RedirectInput {
   posts: PostSummary[]

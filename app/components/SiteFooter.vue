@@ -6,6 +6,7 @@
         <a href="/rss.xml">rss</a>
         <a href="https://x.com/mariobalca">x</a>
         <a href="mailto:hello@mariobalca.com">email</a>
+        <NuxtLink to="/privacy">privacy</NuxtLink>
       </span>
     </div>
   </footer>

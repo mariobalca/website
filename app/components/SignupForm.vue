@@ -28,7 +28,7 @@ async function submit() {
       Get new posts by email
     </h2>
     <p class="text">
-      Each new post, in your inbox. Unsubscribe whenever you like.
+      Each new post, in your inbox. Unsubscribe whenever you like. <NuxtLink to="/privacy#email">How I use your address</NuxtLink>.
     </p>
     <form v-if="outcome !== 'sent'" class="form" @submit.prevent="submit">
       <label class="visually-hidden" :for="`${id}-email`">Your email address</label>

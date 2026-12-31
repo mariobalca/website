@@ -60,6 +60,7 @@ Nuxt reads `NUXT_*` variables into its server-only runtime config when the build
 | `/series` | `GET /series` | Only series with published posts |
 | `/series/{slug}` | `GET /series/{slug}` | Posts in order, with their numbers |
 | `/about` | `app/pages/about.vue` | Moved from Ghost, verbatim apart from the dropped newsletter mention and a shorter Tamable sentence |
+| `/privacy` | `app/pages/privacy.vue` | What the site knows about visitors and email subscribers. The periods and providers follow Tamable's privacy policy: change it when that changes |
 | `/preview/{token}` | `GET /preview/{token}` | Server-rendered on each request, see Preview |
 | `/rss.xml` | Same data as `/blog` | Full content, newest 20 |
 | `/sitemap.xml` | Same data | Pages, posts, tags and series, with `lastmod` from `updated_at` |
