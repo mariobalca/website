@@ -1,7 +1,7 @@
 import { sitemapEntries, sitemapXml } from '../utils/feeds'
 
 // The site's own pages; posts, tags and series come from Tamable.
-const PAGES = ['/', '/blog', '/series', '/about']
+const PAGES = ['/', '/blog', '/series', '/about', '/privacy']
 
 export default defineEventHandler(async (event) => {
   assertBuildTime()
